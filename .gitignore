@@ -1,0 +1,29 @@
+# ============ 初始化生成的配置（含数据库密码，严禁入库）============
+config.php
+src/config.php
+dist/config.php
+.config_*
+
+# ============ 用户上传内容（目录保留，文件不入库）============
+src/uploads/*
+!src/uploads/.htaccess
+!src/uploads/index.html
+dist/uploads/*
+!dist/uploads/.htaccess
+!dist/uploads/index.html
+
+# ============ 编辑器 / 系统 ============
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.log
+
+# ============ 大文件与临时物 ============
+*.zip
+*.7z
+*.rar
+*.tmp
+*.bak
+~$*

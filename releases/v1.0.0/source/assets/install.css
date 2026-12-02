@@ -1,0 +1,893 @@
+/* =========================================================
+   初始化页面
+   ========================================================= */
+
+.install-page {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    background:
+        radial-gradient(circle at 9% 5%, rgba(205, 97, 74, 0.13), transparent 31rem),
+        radial-gradient(circle at 92% 19%, rgba(202, 152, 86, 0.16), transparent 28rem),
+        radial-gradient(circle at 48% 110%, rgba(112, 137, 111, 0.12), transparent 34rem),
+        #f7f1e8;
+}
+
+.install-page::before {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    content: "";
+    opacity: 0.38;
+    background-image: radial-gradient(rgba(83, 56, 40, 0.22) 0.55px, transparent 0.55px);
+    background-size: 7px 7px;
+    mask-image: linear-gradient(to bottom, #000, transparent 70%);
+    -webkit-mask-image: linear-gradient(to bottom, #000, transparent 70%);
+}
+
+.install-decor {
+    position: fixed;
+    z-index: 0;
+    border-radius: 50%;
+    pointer-events: none;
+    filter: blur(2px);
+}
+
+.install-decor--one {
+    top: 23%;
+    left: -120px;
+    width: 270px;
+    height: 270px;
+    border: 1px solid rgba(174, 111, 84, 0.18);
+    box-shadow: inset 0 0 0 25px rgba(255, 253, 248, 0.26);
+}
+
+.install-decor--two {
+    right: -150px;
+    bottom: 8%;
+    width: 350px;
+    height: 350px;
+    background: rgba(223, 194, 162, 0.16);
+    border: 1px dashed rgba(139, 101, 74, 0.16);
+}
+
+.install-shell {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    width: min(1180px, 100%);
+    min-height: 100vh;
+    min-height: 100dvh;
+    flex-direction: column;
+    margin: 0 auto;
+    padding: calc(26px + env(safe-area-inset-top, 0px)) clamp(20px, 5vw, 58px) 20px;
+}
+
+.install-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 4px 0 22px;
+}
+
+.brand--install .brand__mark {
+    box-shadow: 0 10px 26px rgba(163, 67, 51, 0.22);
+}
+
+.setup-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 13px;
+    color: var(--ink-soft);
+    background: rgba(255, 252, 247, 0.68);
+    border: 1px solid rgba(210, 192, 175, 0.75);
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 650;
+    letter-spacing: 0.02em;
+    box-shadow: 0 4px 12px rgba(70, 43, 27, 0.03);
+    backdrop-filter: blur(10px);
+}
+
+.setup-badge__dot {
+    width: 7px;
+    height: 7px;
+    background: var(--amber);
+    border-radius: 50%;
+    box-shadow: 0 0 0 4px rgba(181, 122, 47, 0.12);
+}
+
+.install-main {
+    display: grid;
+    flex: 1;
+    grid-template-columns: minmax(0, 1.02fr) minmax(410px, 0.98fr);
+    gap: clamp(42px, 7vw, 96px);
+    align-items: center;
+    padding: clamp(20px, 5.5vh, 62px) 0 clamp(28px, 5vh, 54px);
+}
+
+.install-intro {
+    max-width: 550px;
+    animation: rise-in 500ms ease both;
+}
+
+.eyebrow {
+    color: var(--accent-dark);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+}
+
+.install-intro h1 {
+    margin-top: 18px;
+    font-family: var(--font-display);
+    font-size: clamp(41px, 5.2vw, 66px);
+    font-weight: 600;
+    line-height: 1.18;
+    letter-spacing: 0.01em;
+}
+
+.install-intro h1 em {
+    position: relative;
+    z-index: 0;
+    isolation: isolate;
+    color: var(--accent);
+    font-style: normal;
+    white-space: nowrap;
+}
+
+.install-intro h1 em::after {
+    position: absolute;
+    right: 3px;
+    bottom: 3px;
+    left: 3px;
+    height: 8px;
+    background: rgba(201, 82, 63, 0.13);
+    border-radius: 50%;
+    content: "";
+    transform: rotate(-1.2deg);
+    z-index: -1;
+}
+
+.install-intro__lead {
+    max-width: 465px;
+    margin-top: 22px;
+    color: var(--ink-soft);
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.feature-list {
+    display: grid;
+    gap: 17px;
+    margin-top: clamp(28px, 4vh, 42px);
+}
+
+.feature-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+}
+
+.feature-list__icon {
+    display: inline-grid;
+    width: 39px;
+    height: 39px;
+    flex: 0 0 auto;
+    place-items: center;
+    color: var(--accent-dark);
+    background: rgba(255, 252, 247, 0.7);
+    border: 1px solid rgba(214, 194, 174, 0.78);
+    border-radius: 13px;
+    box-shadow: 0 5px 13px rgba(82, 53, 37, 0.04);
+}
+
+.feature-list__icon .icon {
+    width: 19px;
+    height: 19px;
+}
+
+.feature-list strong {
+    display: block;
+    color: var(--ink);
+    font-size: 13.5px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.feature-list small {
+    display: block;
+    margin-top: 3px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.install-tip {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    max-width: 470px;
+    margin-top: 30px;
+    padding: 14px 16px;
+    background: rgba(255, 252, 247, 0.48);
+    border: 1px dashed rgba(185, 154, 126, 0.55);
+    border-radius: 15px;
+}
+
+.install-tip__icon {
+    color: var(--amber);
+}
+
+.install-tip__icon .icon {
+    width: 17px;
+    height: 17px;
+    margin-top: 2px;
+}
+
+.install-tip p {
+    color: var(--muted);
+    font-size: 11.5px;
+    line-height: 1.7;
+}
+
+.install-card {
+    position: relative;
+    width: 100%;
+    padding: clamp(25px, 3.3vw, 38px);
+    background: rgba(255, 253, 250, 0.93);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    border-radius: var(--radius-xl);
+    box-shadow:
+        var(--shadow-lg),
+        inset 0 0 0 1px rgba(216, 197, 178, 0.24);
+    animation: rise-in 580ms 80ms ease both;
+    backdrop-filter: blur(14px);
+}
+
+.install-card::before {
+    position: absolute;
+    top: 20px;
+    right: 22px;
+    width: 54px;
+    height: 54px;
+    content: "";
+    background: radial-gradient(circle, rgba(201, 82, 63, 0.12) 0 2px, transparent 2.5px);
+    background-size: 10px 10px;
+    opacity: 0.65;
+    pointer-events: none;
+}
+
+.install-card__heading {
+    margin-bottom: 26px;
+}
+
+.step-pill {
+    display: inline-flex;
+    align-items: center;
+    min-height: 25px;
+    padding: 0 10px;
+    color: var(--accent-dark);
+    background: var(--accent-soft);
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: 0.1em;
+}
+
+.install-card h2 {
+    margin-top: 11px;
+    font-family: var(--font-display);
+    font-size: clamp(27px, 2.6vw, 33px);
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: 0.01em;
+}
+
+.install-card__heading p {
+    margin-top: 9px;
+    color: var(--muted);
+    font-size: 12.5px;
+    line-height: 1.75;
+}
+
+#setup-form {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
+
+.password-wrap {
+    position: relative;
+    display: block;
+}
+
+.password-wrap .input {
+    padding-right: 67px;
+}
+
+.password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 7px;
+    min-width: 52px;
+    min-height: 38px;
+    padding: 0 9px;
+    color: var(--accent-dark);
+    background: transparent;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 700;
+    transform: translateY(-50%);
+}
+
+.password-toggle:hover {
+    background: var(--accent-soft);
+}
+
+.install-actions {
+    display: grid;
+    grid-template-columns: 0.93fr 1.17fr;
+    gap: 10px;
+    margin-top: 4px;
+}
+
+.install-actions .btn {
+    min-width: 0;
+    padding: 0 14px;
+    font-size: 14px;
+}
+
+.install-card__foot {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-top: 24px;
+}
+
+.install-card__line {
+    height: 1px;
+    flex: 1;
+    background: var(--line);
+}
+
+.install-card__foot p {
+    max-width: 260px;
+    color: var(--faint);
+    font-size: 10px;
+    line-height: 1.6;
+    text-align: right;
+}
+
+.install-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-top: 16px;
+    color: var(--faint);
+    border-top: 1px solid rgba(195, 173, 153, 0.28);
+    font-size: 10.5px;
+}
+
+.install-footer p:last-child {
+    letter-spacing: 0.04em;
+}
+
+/* ---------- 初始化弹窗 ---------- */
+
+.setup-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.setup-modal__backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(46, 32, 24, 0.48);
+    animation: fade-in 200ms ease both;
+    backdrop-filter: blur(7px);
+}
+
+.setup-modal__panel {
+    position: relative;
+    width: min(530px, 100%);
+    max-height: calc(100vh - 40px);
+    max-height: calc(100dvh - 40px);
+    padding: 34px 32px 28px;
+    overflow-y: auto;
+    background:
+        radial-gradient(circle at 100% 0, rgba(228, 190, 158, 0.18), transparent 18rem),
+        var(--surface);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 28px;
+    box-shadow: 0 35px 90px rgba(35, 22, 15, 0.28);
+    text-align: center;
+    animation: modal-pop 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes modal-pop {
+    from {
+        opacity: 0;
+        transform: translateY(13px) scale(0.975);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.setup-modal__close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    display: inline-grid;
+    width: 38px;
+    height: 38px;
+    place-items: center;
+    color: var(--muted);
+    border-radius: 50%;
+    transition: background 150ms ease, color 150ms ease;
+}
+
+.setup-modal__close:hover {
+    color: var(--ink);
+    background: var(--surface-muted);
+}
+
+.setup-modal__close .icon {
+    width: 18px;
+    height: 18px;
+}
+
+.setup-modal__badge {
+    display: inline-grid;
+    width: 62px;
+    height: 62px;
+    margin-bottom: 18px;
+    place-items: center;
+    color: var(--accent-dark);
+    background: var(--accent-soft);
+    border-radius: 22px;
+    box-shadow: 0 9px 22px rgba(178, 69, 53, 0.12);
+}
+
+.setup-modal__badge .icon {
+    width: 27px;
+    height: 27px;
+    stroke-width: 2;
+}
+
+.setup-modal__badge[data-state="loading"] .icon {
+    animation: spin 0.9s linear infinite;
+}
+
+.setup-modal__badge[data-state="success"] {
+    color: #fff;
+    background: linear-gradient(145deg, #6f8b74, #506b56);
+    box-shadow: 0 10px 25px rgba(70, 98, 76, 0.22);
+}
+
+.setup-modal__badge[data-state="error"] {
+    color: #fff;
+    background: linear-gradient(145deg, #c95a50, #a83a33);
+    box-shadow: 0 10px 25px rgba(172, 56, 49, 0.2);
+}
+
+.setup-modal__kicker {
+    color: var(--accent-dark);
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+}
+
+.setup-modal h2 {
+    margin-top: 8px;
+    font-family: var(--font-display);
+    font-size: 27px;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.setup-modal__message {
+    max-width: 420px;
+    margin: 10px auto 0;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.75;
+    overflow-wrap: anywhere;
+}
+
+.init-progress {
+    margin-top: 25px;
+    padding: 18px;
+    text-align: left;
+    background: #fbf7f1;
+    border: 1px solid var(--line);
+    border-radius: 17px;
+}
+
+.progress-list {
+    display: grid;
+    gap: 4px;
+}
+
+.progress-step {
+    position: relative;
+    display: grid;
+    grid-template-columns: 30px minmax(0, 1fr) auto;
+    gap: 11px;
+    align-items: center;
+    padding: 9px 2px;
+}
+
+.progress-step:not(:last-child)::after {
+    position: absolute;
+    bottom: -6px;
+    left: 16px;
+    width: 1px;
+    height: 12px;
+    background: #e5d8cb;
+    content: "";
+}
+
+.progress-step__dot {
+    display: inline-grid;
+    width: 30px;
+    height: 30px;
+    place-items: center;
+    color: var(--faint);
+    background: #f2eae0;
+    border-radius: 50%;
+    font-size: 11px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    transition: background 180ms ease, color 180ms ease, box-shadow 180ms ease;
+}
+
+.progress-step__body {
+    min-width: 0;
+}
+
+.progress-step__body strong {
+    display: block;
+    color: var(--ink-soft);
+    font-size: 12.5px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.progress-step__body small {
+    display: -webkit-box;
+    margin-top: 1px;
+    overflow: hidden;
+    color: var(--faint);
+    font-size: 10.5px;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+.progress-step__status {
+    padding-left: 8px;
+    color: var(--faint);
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.progress-step[data-status="running"] .progress-step__dot {
+    color: #fff;
+    background: var(--accent);
+    box-shadow: 0 0 0 5px rgba(201, 82, 63, 0.12);
+    animation: soft-pulse 1.4s ease-in-out infinite;
+}
+
+.progress-step[data-status="running"] .progress-step__status {
+    color: var(--accent-dark);
+}
+
+.progress-step[data-status="done"] .progress-step__dot {
+    color: #fff;
+    background: var(--sage);
+}
+
+.progress-step[data-status="done"] .progress-step__status {
+    color: var(--sage-dark);
+}
+
+.progress-step[data-status="error"] .progress-step__dot {
+    color: #fff;
+    background: var(--danger);
+    box-shadow: 0 0 0 5px rgba(179, 61, 54, 0.1);
+}
+
+.progress-step[data-status="error"] .progress-step__status {
+    color: var(--danger);
+}
+
+.progress-step[data-status="error"] .progress-step__body strong {
+    color: var(--danger);
+}
+
+@keyframes soft-pulse {
+    0%,
+    100% {
+        box-shadow: 0 0 0 4px rgba(201, 82, 63, 0.1);
+    }
+    50% {
+        box-shadow: 0 0 0 8px rgba(201, 82, 63, 0.04);
+    }
+}
+
+.test-details {
+    margin-top: 23px;
+    padding: 14px 16px;
+    text-align: left;
+    background: #f7f8f3;
+    border: 1px solid #e3e8dc;
+    border-radius: 15px;
+}
+
+.test-details dl {
+    display: grid;
+    gap: 9px;
+}
+
+.test-details dl > div {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 18px;
+}
+
+.test-details dt {
+    flex: 0 0 auto;
+    color: var(--muted);
+    font-size: 11.5px;
+}
+
+.test-details dd {
+    min-width: 0;
+    color: var(--ink-soft);
+    font-size: 11.5px;
+    font-weight: 650;
+    line-height: 1.55;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.setup-modal__error {
+    margin-top: 18px;
+    padding: 12px 14px;
+    color: #8d2e28;
+    background: var(--danger-soft);
+    border: 1px solid #f1cec9;
+    border-radius: 12px;
+    font-size: 12px;
+    line-height: 1.65;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+.setup-modal__actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 23px;
+}
+
+.setup-modal__actions .btn {
+    min-height: 46px;
+    padding: 0 20px;
+    font-size: 13px;
+}
+
+.setup-modal[data-busy="true"] .setup-modal__close,
+.setup-modal[data-busy="true"] #modal-close-btn {
+    pointer-events: none;
+    opacity: 0.32;
+}
+
+.noscript-note {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    left: 16px;
+    z-index: 200;
+    padding: 14px;
+    color: #fff;
+    background: var(--danger);
+    border-radius: 12px;
+    font-size: 13px;
+    text-align: center;
+}
+
+/* ---------- 响应式 ---------- */
+
+@media (max-width: 1000px) {
+    .install-main {
+        grid-template-columns: minmax(0, 1fr) minmax(380px, 0.95fr);
+        gap: 38px;
+    }
+
+    .install-intro h1 {
+        font-size: clamp(38px, 5vw, 52px);
+    }
+}
+
+@media (max-width: 820px) {
+    .install-shell {
+        padding: calc(18px + env(safe-area-inset-top, 0px)) 18px calc(16px + var(--safe-bottom));
+    }
+
+    .install-topbar {
+        padding-bottom: 12px;
+    }
+
+    .setup-badge {
+        padding: 7px 10px;
+        font-size: 10px;
+    }
+
+    .install-main {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 22px;
+        align-items: start;
+        padding: 20px 0 32px;
+    }
+
+    .install-intro {
+        max-width: none;
+    }
+
+    .eyebrow {
+        font-size: 9px;
+    }
+
+    .install-intro h1 {
+        margin-top: 10px;
+        font-size: clamp(31px, 8vw, 40px);
+        line-height: 1.24;
+    }
+
+    .install-intro__lead {
+        margin-top: 12px;
+        font-size: 13px;
+        line-height: 1.8;
+    }
+
+    .feature-list,
+    .install-tip {
+        display: none;
+    }
+
+    .install-card {
+        padding: 24px 20px;
+        border-radius: 24px;
+    }
+
+    .install-card__heading {
+        margin-bottom: 21px;
+    }
+
+    .install-card h2 {
+        font-size: 27px;
+    }
+
+    .install-card__foot {
+        margin-top: 20px;
+    }
+
+    .install-card__foot p {
+        max-width: 230px;
+        font-size: 9.5px;
+    }
+
+    .install-footer {
+        padding-top: 12px;
+        font-size: 9.5px;
+    }
+
+    .setup-modal {
+        align-items: flex-end;
+        padding: 0;
+    }
+
+    .setup-modal__panel {
+        width: 100%;
+        max-height: 93vh;
+        max-height: 93dvh;
+        padding: 30px 20px calc(22px + var(--safe-bottom));
+        border-radius: 26px 26px 0 0;
+        animation-name: sheet-up;
+    }
+
+    .setup-modal__close {
+        top: 12px;
+        right: 12px;
+    }
+
+    .setup-modal h2 {
+        font-size: 25px;
+    }
+
+    .init-progress {
+        padding: 15px 13px;
+    }
+
+    .progress-step {
+        grid-template-columns: 29px minmax(0, 1fr) auto;
+        gap: 9px;
+    }
+
+    .progress-step__dot {
+        width: 29px;
+        height: 29px;
+    }
+}
+
+@keyframes sheet-up {
+    from {
+        opacity: 0;
+        transform: translateY(36px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 420px) {
+    .setup-badge {
+        max-width: 142px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .install-actions {
+        grid-template-columns: 1fr;
+    }
+
+    .install-actions .btn {
+        min-height: 48px;
+    }
+
+    .install-card__foot {
+        display: none;
+    }
+
+    .install-footer {
+        display: block;
+        text-align: center;
+    }
+
+    .install-footer p + p {
+        margin-top: 4px;
+    }
+
+    .field-row {
+        grid-template-columns: minmax(0, 1fr) 88px;
+    }
+
+    .setup-modal__actions {
+        flex-direction: column-reverse;
+    }
+
+    .setup-modal__actions .btn {
+        width: 100%;
+    }
+}

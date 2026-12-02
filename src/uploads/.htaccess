@@ -1,0 +1,17 @@
+# 禁止上传目录执行脚本（Apache / LiteSpeed 生效）
+# 宝塔若使用 Nginx，请同时参考部署说明中的 Nginx 禁止 PHP 执行配置。
+
+Options -Indexes
+
+<IfModule mod_authz_core.c>
+    <FilesMatch "\.(?i:php[0-9]*|phtml|phar|pht|cgi|pl|py|sh|asp|aspx|jsp)$">
+        Require all denied
+    </FilesMatch>
+</IfModule>
+
+<IfModule !mod_authz_core.c>
+    <FilesMatch "\.(?i:php[0-9]*|phtml|phar|pht|cgi|pl|py|sh|asp|aspx|jsp)$">
+        Order allow,deny
+        Deny from all
+    </FilesMatch>
+</IfModule>
